@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PinkClean</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #fff;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #fff;
+      border-bottom: 1px solid #f6d6e6;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      cursor: pointer;
+    }
+
+    .logo h1 {
+      color: #ec008c;
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .logo p {
+      color: #777;
+      font-size: 12px;
+      letter-spacing: 4px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #ec008c;
+    }
+
+    .cart-btn {
+      position: relative;
+      border: none;
+      background: #ec008c;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      position: absolute;
+      right: -8px;
+      top: -8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #111;
+      color: #fff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fff, #fff5f9, #ffeaf3);
+      padding: 70px 0 50px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #f6d6e6;
+      color: #ec008c;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: 52px;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: #666;
+      font-size: 18px;
+      margin-bottom: 22px;
+      max-width: 650px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .btn-pink {
+      background: #ec008c;
+      color: #fff;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: #ec008c;
+      border: 1px solid #f6d6e6;
+    }
+
+    .hero-note {
+      border-left: 4px solid #ec008c;
+      padding-left: 14px;
+      color: #666;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid #f6d6e6;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(236,0,140,0.08);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: #fff3f8;
+      border-radius: 20px;
+      text-align: center;
+      padding: 22px 10px;
+      font-weight: 700;
+    }
+
+    .mini-card .icon {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title span {
+      color: #ec008c;
+      letter-spacing: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      margin: 10px 0 12px;
+    }
+
+    .section-title p {
+      color: #666;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .stats {
+      background: #fff4f8;
+      border-radius: 28px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat {
+      background: #fff;
+      padding: 22px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .stat h3 {
+      color: #ec008c;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      border: 1px solid #f6d6e6;
+      border-radius: 28px;
+      padding: 28px;
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(236,0,140,0.06);
+    }
+
+    .card-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: #fff1f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    .price-tag {
+      float: right;
+      color: #ec008c;
+      background: #fff4f8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .how {
+      background: #fbf2f7;
+    }
+
+    .how-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .how-left {
+      background: #fff7fb;
+      border: 1px solid #f6d6e6;
+      border-radius: 28px;
+      padding: 30px;
+    }
+
+    .how-left small {
+      color: #ec008c;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    .how-left h2 {
+      margin-top: 16px;
+      font-size: 54px;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .line {
+      height: 1px;
+      background: #f4bfd9;
+      margin: 24px 0;
+    }
+
+    .pink-big {
+      color: #ec008c;
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .steps .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .step-no {
+      min-width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #ec008c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #ec008c;
+      background: #fff;
+    }
+
+    .step h4 {
+      font-size: 24px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      color: #666;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .plan {
+      border: 1px solid #f6d6e6;
+      border-radius: 28px;
+      padding: 34px;
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(236,0,140,0.06);
+    }
+
+    .plan.featured {
+      background: #ec008c;
+      color: #fff;
+    }
+
+    .plan h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .plan-price {
+      font-size: 58px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .plan ul {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+
+    .plan li {
+      margin-bottom: 12px;
+    }
+
+    .products-wrap {
+      background: #fff4f8;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 24px;
+    }
+
+    .product {
+      background: #fff;
+      border-radius: 28px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(236,0,140,0.06);
+    }
+
+    .product-circle {
+      width: 145px;
+      height: 145px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #fff1f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 58px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #ec008c;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review {
+      background: #fff;
+      border: 1px solid #f6d6e6;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 8px 25px rgba(236,0,140,0.06);
+    }
+
+    .review .stars {
+      color: #ec008c;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .review p {
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    #authPage, #checkoutPage {
+      display: none;
+    }
+
+    .show-page {
+      display: block !important;
+    }
+
+    .auth-card {
+      max-width: 480px;
+      margin: auto;
+      padding: 30px;
+      border: 1px solid #f6d6e6;
+      border-radius: 28px;
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(236,0,140,0.06);
+    }
+
+    .toggle {
+      display: flex;
+      background: #fff4f8;
+      border-radius: 999px;
+      padding: 5px;
+      margin-bottom: 20px;
+    }
+
+    .toggle button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: #ec008c;
+    }
+
+    .toggle .active {
+      background: #ec008c;
+      color: white;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .checkout-input {
+      width: 100%;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid #f6d6e6;
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+
+    .box {
+      border: 1px solid #f6d6e6;
+      border-radius: 28px;
+      background: #fff;
+      padding: 28px;
+      box-shadow: 0 8px 25px rgba(236,0,140,0.06);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .payment-options button {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid #f6d6e6;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .payment-options button.active {
+      border-color: #ec008c;
+      color: #ec008c;
+      background: #fff4f8;
+    }
+
+    .cart-panel {
+      position: fixed;
+      right: 20px;
+      top: 90px;
+      width: 340px;
+      background: #fff;
+      border: 1px solid #f6d6e6;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      display: none;
+      z-index: 1200;
+    }
+
+    .cart-item {
+      background: #fff4f8;
+      padding: 16px;
+      border-radius: 18px;
+      margin-bottom: 12px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #f6d6e6;
+      border-radius: 999px;
+      background: #fff;
+      padding: 8px 14px;
+      margin-top: 10px;
+    }
+
+    .qty button {
+      border: none;
+      background: none;
+      font-size: 18px;
+      color: #ec008c;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      color: #666;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 28px;
+      margin-top: 12px;
+    }
+
+    .message {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .success {
+      background: #e9fff0;
+      color: #0d7a36;
+      border: 1px solid #b7efc5;
+    }
+
+    .error {
+      background: #fff0f1;
+      color: #b42318;
+      border: 1px solid #f7c4c8;
+    }
+
+    footer {
+      background: #0f0f12;
+      color: #fff;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      padding: 50px 0;
+    }
+
+    footer h3 {
+      color: #ff4ab2;
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    footer h4 {
+      margin-bottom: 18px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 12px;
+      color: #ddd;
+    }
+
+    footer a {
+      color: #ddd;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #ff4ab2;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 18px 0;
+      border-top: 1px solid #2a2a2a;
+      color: #aaa;
+    }
+
+    @media (max-width: 992px) {
+      .hero-wrap,
+      .how-wrap,
+      .checkout-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards,
+      .pricing-grid,
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero h2,
+      .how-left h2 {
+        font-size: 38px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .products-grid,
+      .stats,
+      .two-col,
+      .payment-options {
+        grid-template-columns: 1fr;
+      }
+
+      .product-circle {
+        width: 120px;
+        height: 120px;
+        font-size: 44px;
+      }
+
+      .cart-panel {
+        width: calc(100% - 20px);
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="logo" onclick="showPage('home')">
+        <h1>PINKCLEAN</h1>
+        <p>LAUNDRY & SHOE CARE</p>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#services" onclick="showPage('home')">Services</a></li>
+          <li><a href="#" onclick="showPage('auth')">Login / Signup</a></li>
+          <li><a href="#" onclick="showPage('checkout')">Checkout</a></li>
+        </ul>
+      </nav>
+
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Book Now
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="cart-panel" id="cartPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h3>Your Cart</h3>
+      <button class="btn btn-white" onclick="toggleCart(false)">Close</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="summary-total">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="btn btn-pink" style="width:100%;margin-top:14px;" onclick="showPage('checkout');toggleCart(false)">
+      Checkout
+    </button>
+  </div>
+
+  <main id="homePage" class="show-page">
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <span class="badge">Premium Laundry & Shoe Cleaning • 25% OFF on First Order</span>
+          <h2>Fresh care for your clothes, shoes, and everyday style.</h2>
+          <p>A modern portfolio-style laundry service website with a soft pink and white aesthetic, doorstep pickup, shopping cart flow, login and signup pages, and premium service cards.</p>
+
+          <div class="hero-buttons">
+            <button class="btn btn-pink" onclick="document.getElementById('services').scrollIntoView()">Explore Services</button>
+            <button class="btn btn-white" onclick="showPage('checkout')">Go to Checkout</button>
+          </div>
+
+          <p class="hero-note">Pickup scheduling • Fast delivery • Easy booking • Clean portfolio-ready design</p>
+        </div>
+
+        <div class="hero-card">
+          <div class="mini-grid">
+            <div class="mini-card"><div class="icon">👟</div>Shoe Care</div>
+            <div class="mini-card"><div class="icon">🧺</div>Laundry</div>
+            <div class="mini-card"><div class="icon">✨</div>Dry Clean</div>
+            <div class="mini-card"><div class="icon">🚚</div>Pickup</div>
+          </div>
+          <button class="btn btn-pink" style="width:100%;margin-top:18px;" onclick="showPage('checkout')">Book Your First Order</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="stats">
+          <div class="stat"><h3>2,500+</h3><p>Orders Completed</p></div>
+          <div class="stat"><h3>1,200+</h3><p>Happy Clients</p></div>
+          <div class="stat"><h3>24 Hrs</h3><p>Pickup in</p></div>
+          <div class="stat"><h3>4.9/5</h3><p>Customer Rating</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-title">
+          <span>Our Services</span>
+          <h2>Step into freshness with premium care</h2>
+          <p>Clean, elegant service cards inspired by modern laundry websites, redesigned with a softer portfolio look.</p>
+        </div>
+        <div class="cards" id="serviceCards"></div>
+      </div>
+    </section>
+
+    <section class="section how">
+      <div class="container how-wrap">
+        <div class="how-left">
+          <small>How We Work</small>
+          <h2>How we offer the best shoe cleaning service in Hyderabad?</h2>
+          <div class="line"></div>
+          <p style="font-size:28px;">With our unique 7 stage process we ensure</p>
+          <div class="pink-big">100% Safety of Your Shoes</div>
+          <div class="line"></div>
+          <p style="font-size:32px;font-style:italic;text-align:center;">To Place Your Order</p>
+          <div class="hero-buttons" style="margin-top:24px;">
+            <button class="btn btn-pink">Chat On WhatsApp</button>
+            <button class="btn btn-white" onclick="showPage('checkout')">Schedule Free Pickup</button>
+          </div>
+        </div>
+
+        <div class="steps" id="stepsList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-title">
+          <span>Pricing</span>
+          <h2>Simple packages</h2>
+          <p>Add any package to cart and continue to checkout with online payment or cash on delivery.</p>
+        </div>
+        <div class="pricing-grid" id="plansGrid"></div>
+      </div>
+    </section>
+
+    <section class="section products-wrap">
+      <div class="container">
+        <div class="section-title">
+          <span>Product We Service</span>
+          <h2>Items we clean and restore</h2>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="background:linear-gradient(90deg,#fff5f9,#fff0f5);">
+      <div class="container">
+        <div class="section-title">
+          <span>Customer Reviews</span>
+          <h2>What our customers say</h2>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="authPage" class="section">
+    <div class="container">
+      <div class="auth-card">
+        <div class="toggle">
+          <button id="loginTab" class="active" onclick="switchAuth('login')">Login</button>
+          <button id="signupTab" onclick="switchAuth('signup')">Sign Up</button>
+        </div>
+
+        <h2 id="authTitle" style="font-size:36px;margin-bottom:8px;">Welcome Back</h2>
+        <p id="authDesc" style="color:#666;margin-bottom:20px;">Login to manage orders and checkout faster.</p>
+
+        <div class="form-group">
+          <input id="signupName" placeholder="Full Name" style="display:none;" />
+          <input placeholder="Email Address" />
+          <input type="password" placeholder="Password" />
+          <input id="signupPhone" placeholder="Phone Number" style="display:none;" />
+          <button class="btn btn-pink" style="width:100%;">Submit</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="checkoutPage" class="section">
+    <div class="container">
+      <div class="section-title">
+        <span>Checkout</span>
+        <h2>Complete your order</h2>
+      </div>
+
+      <div class="checkout-grid">
+        <div class="box">
+          <h3 style="font-size:34px;margin-bottom:16px;">Delivery Details</h3>
+
+          <div class="two-col">
+            <input id="name" class="checkout-input" placeholder="Full Name" />
+            <input id="phone" class="checkout-input" placeholder="Phone Number" />
+            <input id="city" class="checkout-input" placeholder="City" value="Hyderabad" />
+            <input id="pincode" class="checkout-input" placeholder="Pincode" />
+          </div>
+
+          <textarea id="address" class="checkout-input" placeholder="Full Address" style="min-height:120px;"></textarea>
+
+          <h3 style="font-size:28px;margin:22px 0 12px;">Payment Method</h3>
+          <div class="payment-options">
+            <button class="payment active" onclick="setPayment(this,'card')">Credit / Debit Card</button>
+            <button class="payment" onclick="setPayment(this,'upi')">UPI Payment</button>
+            <button class="payment" onclick="setPayment(this,'netbanking')">Net Banking</button>
+            <button class="payment" onclick="setPayment(this,'cod')">Cash on Delivery</button>
+          </div>
+
+          <button class="btn btn-pink" style="width:100%;margin-top:20px;" onclick="placeOrder()">Place Order</button>
+          <div id="orderMessage" class="message"></div>
+        </div>
+
+        <div class="box">
+          <h3 style="font-size:34px;margin-bottom:16px;">Order Summary</h3>
+          <div id="checkoutItems"></div>
+
+          <div style="border-top:1px solid #f6d6e6;margin-top:16px;padding-top:16px;">
+            <div class="summary-line"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+            <div class="summary-line"><span>Delivery Fee</span><span id="deliveryFee">Free</span></div>
+            <div class="summary-total"><span>Total</span><span id="total">₹0</span></div>
+            <div style="background:#fff4f8;padding:14px;border-radius:16px;margin-top:14px;">
+              Selected payment: <strong id="paymentLabel" style="color:#ec008c;">CARD</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>PINKCLEAN</h3>
+        <p style="color:#ddd;line-height:1.8;">Modern laundry and shoe care website design made for portfolio showcase with cart, checkout, login, signup, and payment options.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#services" onclick="showPage('home')">Services</a></li>
+          <li><a href="#pricing" onclick="showPage('home')">Pricing</a></li>
+          <li><a href="#" onclick="showPage('checkout')">Checkout</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Services</h4>
+        <ul>
+         <li><a href="#services" onclick="showPage('home')">Shoe Cleaning</a></li>
+<li><a href="#services" onclick="showPage('home')">Premium Laundry</a></li>
+<li><a href="#services" onclick="showPage('home')">Dry Cleaning</a></li>
+<li><a href="#services" onclick="showPage('home')">Doorstep Pickup</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact Details</h4>
+        <ul>
+          <li>Phone: 9640214274</li>
+          <li>Address: Tolichowki, Hyderabad, Telangana</li>
+          <li>Email: support@pinkclean.in</li>
+          <li>Payment Modes: Card, UPI, Net Banking, COD</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">© 2026 PinkClean. All rights reserved. Designed for portfolio presentation.</div>
+  </footer>
+
+  <script>
+    const services = [
+      { id: 1, title: "Shoe Cleaning", desc: "Deep cleaning for sneakers, casual shoes, and daily wear pairs.", icon: "👟", price: 349 },
+      { id: 2, title: "Laundry Care", desc: "Fresh wash, fold, and premium fabric care for your clothes.", icon: "🧺", price: 299 },
+      { id: 3, title: "Dry Clean", desc: "Perfect for formal wear, party outfits, jackets, and delicate items.", icon: "✨", price: 499 },
+      { id: 4, title: "Express Delivery", desc: "Fast pickup and doorstep delivery with a smooth booking experience.", icon: "🚚", price: 199 },
+      { id: 5, title: "Premium Press", desc: "Wrinkle-free finishing for shirts, trousers, and premium garments.", icon: "👔", price: 249 },
+      { id: 6, title: "Bag & Cap Cleaning", desc: "Specialized cleaning for accessories with safe material handling.", icon: "👜", price: 399 }
+    ];
+
+    const plans = [
+      { id: 101, name: "Basic", price: 349, items: ["Wash & Fold", "Regular Delivery", "1 Order Support"] },
+      { id: 102, name: "Premium", price: 699, items: ["Premium Laundry", "Shoe Cleaning", "Priority Delivery"], featured: true },
+      { id: 103, name: "Elite", price: 999, items: ["Dry Clean", "Premium Press", "Best for Special Wear"] }
+    ];
+
+    const steps = [
+      { no: "1", title: "Inspection", desc: "Our experts inspect the material and condition of your shoes before starting the service." },
+      { no: "2", title: "Dismantling", desc: "Laces, soles, and removable parts are separated to allow detailed individual cleaning." },
+      { no: "3", title: "Deep Cleaning & Stain Removal", desc: "Tough stains, dust, and marks are removed with safe, premium cleaning products." },
+      { no: "4", title: "Deodorizing & Anti-Bacterial Treatment", desc: "Bad odor and germs are treated for a fresher and more hygienic result." },
+      { no: "5", title: "Drying", desc: "Items are dried carefully depending on the material type for best finishing." },
+      { no: "6", title: "Shoe Nourishment", desc: "We restore shine and nourish the shoe surface to improve the final look." },
+      { no: "7", title: "Assembling", desc: "All parts are reassembled neatly and prepared for safe doorstep delivery." }
+    ];
+
+    const products = [
+      { name: "Shoes", emoji: "👟" },
+      { name: "Bags", emoji: "👜" },
+      { name: "Jackets", emoji: "🧥" },
+      { name: "Stilettos", emoji: "👠" },
+      { name: "Purse", emoji: "👜" },
+      { name: "Clutches", emoji: "👝" },
+      { name: "Boots", emoji: "🥾" },
+      { name: "Heels", emoji: "👠" },
+      { name: "Wallets", emoji: "👛" },
+      { name: "Belts", emoji: "🎀" }
+    ];
+
+    const reviews = [
+      { name: "Ayesha Khan", role: "Sneaker Customer", review: "Very neat service and the website design feels premium. My shoes looked fresh and almost new after cleaning.", rating: "★★★★★" },
+      { name: "Rahul Verma", role: "Dry Clean Customer", review: "Pickup and delivery flow was smooth. The cart, pricing, and checkout sections make this project look very professional.", rating: "★★★★★" },
+      { name: "Sara Fatima", role: "Bag Care Customer", review: "Loved the clean pink and white design. Service cards and customer experience sections look portfolio-ready and modern.", rating: "★★★★★" }
+    ];
+
+    let cart = [];
+    let selectedPayment = "card";
+    let authMode = "login";
+
+    function renderServices() {
+      const container = document.getElementById("serviceCards");
+      container.innerHTML = services.map(service => `
+        <div class="card">
+          <div class="card-icon">${service.icon}</div>
+          <span class="price-tag">₹${service.price}</span>
+          <h3>${service.title}</h3>
+          <p>${service.desc}</p>
+          <button class="btn btn-pink" onclick="addToCart(${service.id}, '${service.title}', ${service.price})">Add to Cart</button>
+        </div>
+      `).join("");
+    }
+
+    function renderPlans() {
+      const container = document.getElementById("plansGrid");
+      container.innerHTML = plans.map(plan => `
+        <div class="plan ${plan.featured ? "featured" : ""}">
+          <h3>${plan.name}</h3>
+          <div class="plan-price">₹${plan.price}</div>
+          <ul>
+            ${plan.items.map(item => `<li>${plan.featured ? "✓" : "•"} ${item}</li>`).join("")}
+          </ul>
+          <button class="btn ${plan.featured ? "btn-white" : "btn-pink"}" onclick="addToCart(${plan.id}, '${plan.name} Plan', ${plan.price})">Add Plan</button>
+        </div>
+      `).join("");
+    }
+
+    function renderSteps() {
+      const container = document.getElementById("stepsList");
+      container.innerHTML = steps.map(step => `
+        <div class="step">
+          <div class="step-no">${step.no}</div>
+          <div>
+            <h4>${step.title}</h4>
+            <p>${step.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderProducts() {
+      const container = document.getElementById("productsGrid");
+      container.innerHTML = products.map(item => `
+        <div class="product">
+          <div class="product-circle">${item.emoji}</div>
+          <div class="pill">${item.name}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderReviews() {
+      const container = document.getElementById("reviewsGrid");
+      container.innerHTML = reviews.map(item => `
+        <div class="review">
+          <div class="stars">${item.rating}</div>
+          <p>“${item.review}”</p>
+          <h3>${item.name}</h3>
+          <small style="color:#777;">${item.role}</small>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id, title, price) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ id, title, price, quantity: 1 });
+      }
+      updateCart();
+      showPage("checkout");
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      updateCart();
+    }
+
+    function increaseQty(id) {
+      const item = cart.find(item => item.id === id);
+      if (item) item.quantity += 1;
+      updateCart();
+    }
+
+    function decreaseQty(id) {
+      const item = cart.find(item => item.id === id);
+      if (item) {
+        item.quantity -= 1;
+        if (item.quantity <= 0) {
+          removeFromCart(id);
+          return;
+        }
+      }
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartCount = document.getElementById("cartCount");
+      const cartItems = document.getElementById("cartItems");
+      const checkoutItems = document.getElementById("checkoutItems");
+      const cartTotal = document.getElementById("cartTotal");
+      const subtotalEl = document.getElementById("subtotal");
+      const deliveryFeeEl = document.getElementById("deliveryFee");
+      const totalEl = document.getElementById("total");
+
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const deliveryFee = subtotal > 0 ? (subtotal >= 349 ? 0 : 49) : 0;
+      const total = subtotal + deliveryFee;
+
+      cartCount.textContent = count;
+      cartTotal.textContent = `₹${total}`;
+      subtotalEl.textContent = `₹${subtotal}`;
+      deliveryFeeEl.textContent = deliveryFee === 0 ? "Free" : `₹${deliveryFee}`;
+      totalEl.textContent = `₹${total}`;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = "<p style='color:#777;'>No items added yet.</p>";
+        checkoutItems.innerHTML = "<p style='color:#777;'>Your cart is empty.</p>";
+        return;
+      }
+
+      const html = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-top">
+            <div>
+              <strong>${item.title}</strong><br>
+              <small style="color:#666;">₹${item.price} each</small>
+            </div>
+            <button class="btn btn-white" style="padding:8px 12px;" onclick="removeFromCart(${item.id})">Remove</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="qty">
+              <button onclick="decreaseQty(${item.id})">-</button>
+              <span>${item.quantity}</span>
+              <button onclick="increaseQty(${item.id})">+</button>
+            </div>
+            <strong>₹${item.price * item.quantity}</strong>
+          </div>
+        </div>
+      `).join("");
+
+      cartItems.innerHTML = html;
+      checkoutItems.innerHTML = html;
+    }
+
+    function toggleCart(force) {
+      const panel = document.getElementById("cartPanel");
+      if (force === false) {
+        panel.style.display = "none";
+        return;
+      }
+      panel.style.display = panel.style.display === "block" ? "none" : "block";
+    }
+
+    function showPage(page) {
+      document.getElementById("homePage").classList.remove("show-page");
+      document.getElementById("authPage").classList.remove("show-page");
+      document.getElementById("checkoutPage").classList.remove("show-page");
+
+      if (page === "home") {
+        document.getElementById("homePage").classList.add("show-page");
+      } else if (page === "auth") {
+        document.getElementById("authPage").classList.add("show-page");
+      } else if (page === "checkout") {
+        document.getElementById("checkoutPage").classList.add("show-page");
+      }
+    }
+
+    function switchAuth(mode) {
+      authMode = mode;
+      const loginTab = document.getElementById("loginTab");
+      const signupTab = document.getElementById("signupTab");
+      const authTitle = document.getElementById("authTitle");
+      const authDesc = document.getElementById("authDesc");
+      const signupName = document.getElementById("signupName");
+      const signupPhone = document.getElementById("signupPhone");
+
+      if (mode === "login") {
+        loginTab.classList.add("active");
+        signupTab.classList.remove("active");
+        authTitle.textContent = "Welcome Back";
+        authDesc.textContent = "Login to manage orders and checkout faster.";
+        signupName.style.display = "none";
+        signupPhone.style.display = "none";
+      } else {
+        signupTab.classList.add("active");
+        loginTab.classList.remove("active");
+        authTitle.textContent = "Create Your Account";
+        authDesc.textContent = "Sign up to save addresses and track your laundry orders.";
+        signupName.style.display = "block";
+        signupPhone.style.display = "block";
+      }
+    }
+
+    function setPayment(button, value) {
+      selectedPayment = value;
+      document.querySelectorAll(".payment").forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+      document.getElementById("paymentLabel").textContent = value.toUpperCase();
+    }
+
+    function placeOrder() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const pincode = document.getElementById("pincode").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const message = document.getElementById("orderMessage");
+
+      message.style.display = "block";
+
+      if (cart.length === 0) {
+        message.className = "message error";
+        message.textContent = "Your cart is empty. Please add at least one service.";
+        return;
+      }
+
+      if (!name || !phone || !city || !pincode || !address) {
+        message.className = "message error";
+        message.textContent = "Please fill all delivery details before placing the order.";
+        return;
+      }
+
+      message.className = "message success";
+      message.textContent = `Order placed successfully with ${selectedPayment.toUpperCase()}!`;
+
+      cart = [];
+      updateCart();
+
+      document.getElementById("name").value = "";
+      document.getElementById("phone").value = "";
+      document.getElementById("city").value = "Hyderabad";
+      document.getElementById("pincode").value = "";
+      document.getElementById("address").value = "";
+    }
+
+    renderServices();
+    renderPlans();
+    renderSteps();
+    renderProducts();
+    renderReviews();
+    updateCart();
+  </script>
+</body>
+</html>
